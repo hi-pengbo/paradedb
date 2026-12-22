@@ -2,7 +2,7 @@ name: Update versions
 
 on:
   schedule:
-    # Check for new ParadeDB / VectorChord releases every day at 03:17 UTC.
+    # Check for new ParadeDB / VectorChord / pgvectorscale / PGroonga releases every day at 03:17 UTC.
     - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
@@ -12,6 +12,14 @@ on:
         type: string
       vchord_version:
         description: "VectorChord version (empty = latest GitHub release)"
+        required: false
+        type: string
+      pgvectorscale_version:
+        description: "pgvectorscale version (empty = latest GitHub release)"
+        required: false
+        type: string
+      pgroonga_version:
+        description: "PGroonga version (empty = latest GitHub release)"
         required: false
         type: string
 
@@ -38,6 +46,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PARADEDB_VERSION_OVERRIDE: ${{ inputs.paradedb_version }}
           VCHORD_VERSION_OVERRIDE: ${{ inputs.vchord_version }}
+          PGVECTORSCALE_VERSION_OVERRIDE: ${{ inputs.pgvectorscale_version }}
+          PGROONGA_VERSION_OVERRIDE: ${{ inputs.pgroonga_version }}
         run: bash scripts/update-versions.sh
 
       - name: Commit and push to main

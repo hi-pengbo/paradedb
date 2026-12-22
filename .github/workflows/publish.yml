@@ -29,9 +29,13 @@ jobs:
         run: |
           paradedb="$(grep -E '^ARG PARADEDB_VERSION=' Dockerfile | head -1 | cut -d= -f2 | tr -d '"')"
           vchord="$(grep -E '^ARG VCHORD_VERSION=' Dockerfile | head -1 | cut -d= -f2 | tr -d '"')"
+          pgvectorscale="$(grep -E '^ARG PGVECTORSCALE_VERSION=' Dockerfile | head -1 | cut -d= -f2 | tr -d '"')"
+          pgroonga="$(grep -E '^ARG PGROONGA_VERSION=' Dockerfile | head -1 | cut -d= -f2 | tr -d '"')"
           pg="$(grep -E '^ARG PG_VERSION=' Dockerfile | head -1 | cut -d= -f2 | tr -d '"')"
           echo "paradedb=${paradedb}" >>"$GITHUB_OUTPUT"
           echo "vchord=${vchord}" >>"$GITHUB_OUTPUT"
+          echo "pgvectorscale=${pgvectorscale}" >>"$GITHUB_OUTPUT"
+          echo "pgroonga=${pgroonga}" >>"$GITHUB_OUTPUT"
           echo "pg=${pg}" >>"$GITHUB_OUTPUT"
 
       - name: Set up QEMU
@@ -55,12 +59,12 @@ jobs:
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=raw,value=pg${{ steps.versions.outputs.pg }},enable={{is_default_branch}}
-            type=raw,value=${{ steps.versions.outputs.paradedb }}-vchord-${{ steps.versions.outputs.vchord }}-pg${{ steps.versions.outputs.pg }}
+            type=raw,value=${{ steps.versions.outputs.paradedb }}-vchord-${{ steps.versions.outputs.vchord }}-vectorscale-${{ steps.versions.outputs.pgvectorscale }}-pgroonga-${{ steps.versions.outputs.pgroonga }}-pg${{ steps.versions.outputs.pg }}
             type=sha,prefix=sha-
             type=ref,event=tag
           labels: |
-            org.opencontainers.image.title=paradedb-vchord
-            org.opencontainers.image.description=ParadeDB PostgreSQL image with VectorChord (vchord) preinstalled
+            org.opencontainers.image.title=paradedb-vchord-pgvectorscale-pgroonga
+            org.opencontainers.image.description=ParadeDB PostgreSQL image with VectorChord (vchord), pgvectorscale (DiskANN) and PGroonga preinstalled
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
 
       - name: Build and push
