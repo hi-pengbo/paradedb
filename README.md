@@ -11,7 +11,7 @@
 `pgvectorscale` 和 `pgroonga` 不需要加入 `shared_preload_libraries`，安装后直接在数据库中 `CREATE EXTENSION` 即可。
 
 <!-- VERSIONS:START -->
-- ParadeDB: `v0.28.3`
+- ParadeDB: `v0.28.4`
 - VectorChord: `1.1.1`
 - pgvectorscale: `0.9.1`
 - PGroonga: `4.1.1`
